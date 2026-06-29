@@ -1,0 +1,78 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Dark mode (default) ── */
+:root {
+  --bg:        #08111E;
+  --surface:   #101D31;
+  --surface2:  #15253E;
+  --hover:     #1A2E4A;
+  --accent:    #18E0C6;
+  --accent-dim:#0FB8A3;
+  --danger:    #FF5B5B;
+  --warning:   #F7B731;
+  --success:   #38D39F;
+  --blue:      #4F8EF7;
+  --purple:    #A78BFA;
+  --text:      #F8FAFC;
+  --muted:     #94A3B8;
+  --border:    rgba(255,255,255,0.07);
+  --radius-sm: 10px;
+  --radius:    16px;
+  --radius-lg: 24px;
+  --shadow:    0 4px 24px rgba(0,0,0,0.35);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.5);
+  --glow:      0 0 20px rgba(24,224,198,0.25);
+  --glass:     rgba(16,29,49,0.85);
+}
+
+/* ── Light mode ── */
+[data-theme="light"] {
+  --bg:        #F0F4F8;
+  --surface:   #FFFFFF;
+  --surface2:  #E8EEF5;
+  --hover:     #D9E4F0;
+  --accent:    #0EA896;
+  --accent-dim:#0C8A7C;
+  --danger:    #E03E3E;
+  --warning:   #D4920A;
+  --success:   #1FAF78;
+  --blue:      #2E6FD8;
+  --purple:    #7C5CDB;
+  --text:      #0F1E30;
+  --muted:     #5A7290;
+  --border:    rgba(0,0,0,0.09);
+  --shadow:    0 4px 24px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.15);
+  --glow:      0 0 20px rgba(14,168,150,0.20);
+  --glass:     rgba(255,255,255,0.85);
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+button { cursor: pointer; font-family: inherit; }
+input, textarea, select { font-family: inherit; }
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.25); border-radius: 4px; }
+
+@keyframes spin         { to { transform: rotate(360deg); } }
+@keyframes fadeUp       { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeSlideIn  { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn       { from { opacity:0; } to { opacity:1; } }
+@keyframes xpPop        { 0%{opacity:0;transform:translateY(4px) scale(0.8)} 20%{opacity:1;transform:translateY(0) scale(1.1)} 80%{opacity:1} 100%{opacity:0;transform:translateY(-14px)} }
+@keyframes glowPulse    { 0%,100%{box-shadow:0 0 16px rgba(24,224,198,0.3),0 4px 20px rgba(0,0,0,0.3)} 50%{box-shadow:0 0 32px rgba(24,224,198,0.55),0 4px 20px rgba(0,0,0,0.3)} }
+@keyframes markerBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+@keyframes livePulse    { 0%,100%{opacity:1} 50%{opacity:0.35} }
+@keyframes shimmer      { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+@keyframes slideIn      { from{transform:translateX(20px);opacity:0} to{transform:translateX(0);opacity:1} }
+@keyframes kpiIn        { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
